@@ -43,7 +43,7 @@ export function AppSidebar() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-primary shadow-glow">
             <Sparkles className="h-4 w-4 text-primary-foreground" />
           </div>
-          <span className="font-semibold tracking-tight">StudentOS</span>
+          <span className="font-semibold tracking-tight">DeadlineOS</span>
         </Link>
       </SidebarHeader>
       <SidebarContent>

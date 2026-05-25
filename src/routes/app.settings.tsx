@@ -16,7 +16,7 @@ function SettingsPage() {
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
     try {
-      setNotifications(localStorage.getItem("studentos-notifications") === "1");
+      setNotifications(localStorage.getItem("deadlineos-notifications") === "1");
     } catch {}
   }, []);
 
@@ -24,14 +24,14 @@ function SettingsPage() {
     setDark(v);
     document.documentElement.classList.toggle("dark", v);
     try {
-      localStorage.setItem("studentos-theme", v ? "dark" : "light");
+      localStorage.setItem("deadlineos-theme", v ? "dark" : "light");
     } catch {}
   };
 
   const toggleNotif = async (v: boolean) => {
     setNotifications(v);
     try {
-      localStorage.setItem("studentos-notifications", v ? "1" : "0");
+      localStorage.setItem("deadlineos-notifications", v ? "1" : "0");
     } catch {}
     if (v && typeof Notification !== "undefined" && Notification.permission === "default") {
       await Notification.requestPermission();
@@ -42,7 +42,7 @@ function SettingsPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground">Personalize your StudentOS.</p>
+        <p className="text-muted-foreground">Personalize your DeadlineOS.</p>
       </div>
 
       <Card className="divide-y p-0">

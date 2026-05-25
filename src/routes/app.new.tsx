@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AddTaskDialog } from "@/components/AddTaskDialog";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Plus, Sparkles } from "lucide-react";
+import { Plus } from "lucide-react";
 
 export const Route = createFileRoute("/app/new")({
   component: NewTaskPage,
@@ -14,16 +14,16 @@ function NewTaskPage() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Add task</h1>
         <p className="text-muted-foreground">
-          Send a task to the AI workflow. Gemini will classify, prioritize, and sync it.
+          Create a task directly in your dashboard.
         </p>
       </div>
       <Card className="p-8 text-center">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-primary text-primary-foreground shadow-glow">
-          <Sparkles className="h-6 w-6" />
+          <Plus className="h-6 w-6" />
         </div>
         <h2 className="text-lg font-semibold">Create a new task</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Opens the AI-powered task form.
+          Opens the task form.
         </p>
         <div className="mt-5">
           <AddTaskDialog

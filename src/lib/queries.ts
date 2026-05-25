@@ -61,7 +61,7 @@ export function useRealtimeSync() {
   const qc = useQueryClient();
   useEffect(() => {
     const ch = supabase
-      .channel("studentos-changes")
+      .channel("deadlineos-changes")
       .on("postgres_changes", { event: "*", schema: "public", table: "tasks" }, () => {
         qc.invalidateQueries({ queryKey: ["tasks"] });
       })
