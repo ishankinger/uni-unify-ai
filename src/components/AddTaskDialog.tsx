@@ -14,7 +14,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { MANUAL_TASK_WEBHOOK } from "@/lib/supabase";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 
 export function AddTaskDialog({ trigger }: { trigger?: React.ReactNode }) {
@@ -24,6 +31,7 @@ export function AddTaskDialog({ trigger }: { trigger?: React.ReactNode }) {
   const [description, setDescription] = useState("");
   const [deadline, setDeadline] = useState("");
   const [category, setCategory] = useState("");
+  const [priority, setPriority] = useState<string>("medium");
   const qc = useQueryClient();
 
   const submit = async (e: React.FormEvent) => {
@@ -34,30 +42,26 @@ export function AddTaskDialog({ trigger }: { trigger?: React.ReactNode }) {
     }
     setSubmitting(true);
     try {
-      const res = await fetch(MANUAL_TASK_WEBHOOK, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: title.trim(),
-          description: description.trim(),
-          deadline: deadline || null,
-          category: category || null,
-        }),
+      const { error } = await supabase.from("tasks").insert({
+        title: title.trim(),
+        description: description.trim() || null,
+        deadline: deadline ? new Date(deadline).toISOString() : null,
+        category: category.trim() || null,
+        priority,
+        source: "manual",
+        completed: false,
       });
-      if (!res.ok) throw new Error(`Webhook failed (${res.status})`);
-      toast.success("Task sent to AI workflow");
+      if (error) throw error;
+      toast.success("Task added");
       setTitle("");
       setDescription("");
       setDeadline("");
       setCategory("");
+      setPriority("medium");
       setOpen(false);
-      // Give n8n a moment, then refresh
-      setTimeout(() => {
-        qc.invalidateQueries({ queryKey: ["tasks"] });
-        qc.invalidateQueries({ queryKey: ["stats"] });
-      }, 1500);
+      qc.invalidateQueries({ queryKey: ["tasks"] });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to submit");
+      toast.error(err instanceof Error ? err.message : "Failed to add task");
     } finally {
       setSubmitting(false);
     }
@@ -77,8 +81,7 @@ export function AddTaskDialog({ trigger }: { trigger?: React.ReactNode }) {
         <DialogHeader>
           <DialogTitle>Create task</DialogTitle>
           <DialogDescription>
-            Your task is sent to the AI workflow, which classifies, prioritizes, and syncs
-            it to your calendar.
+            Add a task directly to your dashboard and calendar.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
@@ -88,7 +91,7 @@ export function AddTaskDialog({ trigger }: { trigger?: React.ReactNode }) {
           </div>
           <div className="space-y-2">
             <Label htmlFor="t-desc">Description</Label>
-            <Textarea id="t-desc" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Optional context for the AI" rows={3} />
+            <Textarea id="t-desc" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Optional details" rows={3} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
@@ -97,8 +100,19 @@ export function AddTaskDialog({ trigger }: { trigger?: React.ReactNode }) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="t-cat">Category</Label>
-              <Input id="t-cat" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="assignment, exam, …" />
+              <Input id="t-cat" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="assignment, exam…" />
             </div>
+          </div>
+          <div className="space-y-2">
+            <Label>Priority</Label>
+            <Select value={priority} onValueChange={setPriority}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="high">High</SelectItem>
+                <SelectItem value="medium">Medium</SelectItem>
+                <SelectItem value="low">Low</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
@@ -106,7 +120,7 @@ export function AddTaskDialog({ trigger }: { trigger?: React.ReactNode }) {
             </Button>
             <Button type="submit" disabled={submitting} className="gap-2">
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-              Send to AI
+              Add Task
             </Button>
           </DialogFooter>
         </form>

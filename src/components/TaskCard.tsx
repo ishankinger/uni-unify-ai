@@ -1,11 +1,13 @@
+import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ExternalLink, Check, Trash2, RotateCcw, Info, Clock, Tag, Mail } from "lucide-react";
+import { ExternalLink, Check, Trash2, RotateCcw, Info, Clock, Tag, Mail, Eye } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { supabase, type Task } from "@/lib/supabase";
 import { priorityClasses, formatDeadline, deadlineRelative } from "@/lib/format";
+import { TaskDetailsDialog } from "@/components/TaskDetailsDialog";
 import { toast } from "sonner";
 
 interface Props {
@@ -15,6 +17,7 @@ interface Props {
 
 export function TaskCard({ task, variant = "active" }: Props) {
   const qc = useQueryClient();
+  const [viewOpen, setViewOpen] = useState(false);
   const deadline = task.deadline ?? task.event_date;
   const rel = deadlineRelative(deadline);
   const isUrgent = task.priority === "high" && rel?.overdue === false;
@@ -48,6 +51,7 @@ export function TaskCard({ task, variant = "active" }: Props) {
   });
 
   return (
+    <>
     <Card
       className={`group relative overflow-hidden p-5 transition-all hover:shadow-elegant animate-fade-in-up ${
         isUrgent ? "urgent-glow" : ""
@@ -83,7 +87,7 @@ export function TaskCard({ task, variant = "active" }: Props) {
               </TooltipProvider>
             )}
           </div>
-          <h3 className="truncate font-semibold leading-tight">
+          <h3 className={`truncate font-semibold leading-tight ${variant === "completed" ? "line-through text-muted-foreground" : ""}`}>
             {task.title ?? "Untitled task"}
           </h3>
           {task.description && (
@@ -113,6 +117,15 @@ export function TaskCard({ task, variant = "active" }: Props) {
           </div>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
+          <Button
+            size="icon"
+            variant="ghost"
+            className="h-8 w-8"
+            onClick={() => setViewOpen(true)}
+            title="View details"
+          >
+            <Eye className="h-4 w-4" />
+          </Button>
           {task.source_link && (
             <Button asChild size="icon" variant="ghost" className="h-8 w-8">
               <a href={task.source_link} target="_blank" rel="noreferrer">
@@ -155,5 +168,7 @@ export function TaskCard({ task, variant = "active" }: Props) {
         </div>
       </div>
     </Card>
+    <TaskDetailsDialog task={viewOpen ? task : null} onOpenChange={(o) => setViewOpen(o)} />
+    </>
   );
 }
