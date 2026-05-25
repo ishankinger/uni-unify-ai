@@ -76,15 +76,6 @@ function IgnoredPage() {
                     </Button>
                   )}
                   <Button
-                    size="sm"
-                    variant="outline"
-                    className="gap-1"
-                    onClick={() => convert.mutate(m)}
-                    disabled={convert.isPending}
-                  >
-                    Convert <ArrowRight className="h-3 w-3" />
-                  </Button>
-                  <Button
                     size="icon"
                     variant="ghost"
                     className="h-8 w-8 text-destructive"
