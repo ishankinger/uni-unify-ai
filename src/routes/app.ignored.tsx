@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Inbox, ExternalLink, Trash2, ArrowRight, Mail } from "lucide-react";
+import { Inbox, ExternalLink, Trash2, Mail } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useUnprocessed } from "@/lib/queries";
 import { EmptyState } from "@/components/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";
-import { supabase, MANUAL_TASK_WEBHOOK, type UnprocessedMessage } from "@/lib/supabase";
+import { supabase, type UnprocessedMessage } from "@/lib/supabase";
 import { toast } from "sonner";
 import { format } from "date-fns";
 
@@ -29,28 +29,6 @@ function IgnoredPage() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["unprocessed"] });
       toast.success("Removed");
-    },
-    onError: (e: Error) => toast.error(e.message),
-  });
-
-  const convert = useMutation({
-    mutationFn: async (m: UnprocessedMessage) => {
-      const res = await fetch(MANUAL_TASK_WEBHOOK, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: m.title ?? "Untitled",
-          description: m.description ?? m.raw_content ?? "",
-          deadline: null,
-        }),
-      });
-      if (!res.ok) throw new Error(`Webhook failed (${res.status})`);
-      await supabase.from("unprocessed_messages").delete().eq("id", m.id);
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["unprocessed"] });
-      qc.invalidateQueries({ queryKey: ["tasks"] });
-      toast.success("Sent to AI workflow");
     },
     onError: (e: Error) => toast.error(e.message),
   });

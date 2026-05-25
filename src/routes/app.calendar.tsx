@@ -12,7 +12,7 @@ import {
   addMonths,
   subMonths,
 } from "date-fns";
-import { ChevronLeft, ChevronRight, Calendar as CalIcon, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar as CalIcon, ExternalLink, CheckCircle2, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +21,7 @@ import { useAllTasks } from "@/lib/queries";
 import { priorityClasses, formatDeadline } from "@/lib/format";
 import type { Task } from "@/lib/supabase";
 import { Skeleton } from "@/components/ui/skeleton";
+import { TaskDetailsDialog } from "@/components/TaskDetailsDialog";
 
 export const Route = createFileRoute("/app/calendar")({
   component: CalendarPage,
@@ -30,6 +31,7 @@ function CalendarPage() {
   const { data, isLoading } = useAllTasks();
   const [cursor, setCursor] = useState(new Date());
   const [selected, setSelected] = useState<Date | null>(null);
+  const [viewTask, setViewTask] = useState<Task | null>(null);
 
   const byDay = useMemo(() => {
     const map = new Map<string, Task[]>();
@@ -110,9 +112,14 @@ function CalendarPage() {
                     {items.slice(0, 3).map((t) => (
                       <div
                         key={t.id}
-                        className={`truncate rounded px-1.5 py-0.5 text-[10px] ${priorityClasses(t.priority)} border`}
+                        className={`flex items-center gap-1 truncate rounded px-1.5 py-0.5 text-[10px] border ${priorityClasses(t.priority)} ${
+                          t.completed ? "opacity-60" : ""
+                        }`}
                       >
-                        {t.title}
+                        {t.completed && <CheckCircle2 className="h-2.5 w-2.5 shrink-0" />}
+                        <span className={`truncate ${t.completed ? "line-through" : ""}`}>
+                          {t.title}
+                        </span>
                       </div>
                     ))}
                     {items.length > 3 && (
@@ -139,14 +146,33 @@ function CalendarPage() {
           ) : (
             <div className="space-y-3">
               {dayTasks.map((t) => (
-                <div key={t.id} className="rounded-lg border p-3">
-                  <div className="mb-1 flex items-center gap-2">
+                <div
+                  key={t.id}
+                  className={`rounded-lg border p-3 ${
+                    t.completed ? "bg-muted/40 border-success/30" : ""
+                  }`}
+                >
+                  <div className="mb-1 flex flex-wrap items-center gap-2">
                     <Badge variant="outline" className={priorityClasses(t.priority)}>
                       {t.priority ?? "none"}
                     </Badge>
                     {t.category && <Badge variant="secondary">{t.category}</Badge>}
+                    {t.completed && (
+                      <Badge
+                        variant="outline"
+                        className="gap-1 bg-success/15 text-success border-success/30"
+                      >
+                        <CheckCircle2 className="h-3 w-3" /> Completed
+                      </Badge>
+                    )}
                   </div>
-                  <div className="font-medium">{t.title}</div>
+                  <div
+                    className={`font-medium ${
+                      t.completed ? "line-through text-muted-foreground" : ""
+                    }`}
+                  >
+                    {t.title}
+                  </div>
                   {t.description && (
                     <p className="mt-1 text-sm text-muted-foreground">{t.description}</p>
                   )}
@@ -154,25 +180,29 @@ function CalendarPage() {
                     {formatDeadline(t.deadline ?? t.event_date)}
                     {t.sender && ` · ${t.sender}`}
                   </div>
-                  {t.ai_reason && (
-                    <p className="mt-2 text-xs italic text-muted-foreground">{t.ai_reason}</p>
-                  )}
-                  {t.source_link && (
-                    <a
-                      href={t.source_link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-xs text-primary hover:underline"
-                    >
-                      Open source <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
+                  <div className="mt-2 flex items-center gap-2">
+                    <Button size="sm" variant="outline" className="gap-1" onClick={() => setViewTask(t)}>
+                      <Eye className="h-3 w-3" /> View
+                    </Button>
+                    {t.source_link && (
+                      <a
+                        href={t.source_link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                      >
+                        Open source <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
           )}
         </DialogContent>
       </Dialog>
+
+      <TaskDetailsDialog task={viewTask} onOpenChange={(o) => !o && setViewTask(null)} />
     </div>
   );
 }
