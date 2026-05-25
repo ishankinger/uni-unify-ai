@@ -59,20 +59,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "StudentOS — Your AI-powered student operating system" },
+      { title: "DeadlineOS — Your AI-powered student operating system" },
       {
         name: "description",
         content:
-          "StudentOS automatically extracts deadlines, tasks, and events from your Gmail using AI.",
+          "DeadlineOS automatically extracts deadlines, tasks, and events from your Gmail using AI.",
       },
-      { property: "og:title", content: "StudentOS — Your AI-powered student operating system" },
+      { property: "og:title", content: "DeadlineOS — Your AI-powered student operating system" },
       {
         property: "og:description",
         content: "Never miss assignments again. AI-extracted tasks from Gmail, synced to Calendar.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "StudentOS — Your AI-powered student operating system" },
+      { name: "twitter:title", content: "DeadlineOS — Your AI-powered student operating system" },
       { name: "description", content: "The product is an AI-powered student operating system that automatically extracts academic tasks from Gmail using AI workflows built in n8n." },
       { property: "og:description", content: "The product is an AI-powered student operating system that automatically extracts academic tasks from Gmail using AI workflows built in n8n." },
       { name: "twitter:description", content: "The product is an AI-powered student operating system that automatically extracts academic tasks from Gmail using AI workflows built in n8n." },
@@ -94,7 +94,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('studentos-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}`,
+            __html: `try{var t=localStorage.getItem('deadlineos-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}`,
           }}
         />
       </head>

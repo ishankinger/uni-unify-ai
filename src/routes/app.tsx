@@ -21,7 +21,7 @@ function ThemeToggle() {
     setIsDark(next);
     document.documentElement.classList.toggle("dark", next);
     try {
-      localStorage.setItem("studentos-theme", next ? "dark" : "light");
+      localStorage.setItem("deadlineos-theme", next ? "dark" : "light");
     } catch {}
   };
   return (
@@ -41,7 +41,7 @@ function AppLayout() {
           <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/70 px-4 backdrop-blur">
             <div className="flex items-center gap-2">
               <SidebarTrigger />
-              <span className="text-sm font-medium text-muted-foreground">StudentOS</span>
+              <span className="text-sm font-medium text-muted-foreground">DeadlineOS</span>
             </div>
             <div className="flex items-center gap-2">
               <ThemeToggle />
