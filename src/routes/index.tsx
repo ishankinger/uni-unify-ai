@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "StudentOS — Never miss assignments again" },
+      { title: "DeadlineOS — Never miss assignments again" },
       {
         name: "description",
         content:
@@ -28,7 +28,7 @@ function Landing() {
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-primary shadow-glow">
             <Sparkles className="h-4 w-4 text-primary-foreground" />
           </div>
-          <span className="text-lg font-semibold tracking-tight">StudentOS</span>
+          <span className="text-lg font-semibold tracking-tight">DeadlineOS</span>
         </Link>
         <div className="flex items-center gap-2">
           <Button asChild variant="ghost">
@@ -52,7 +52,7 @@ function Landing() {
           Never miss <span className="text-gradient">assignments</span> again.
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-          StudentOS automatically extracts deadlines, tasks, hackathons, and meetings from
+          DeadlineOS automatically extracts deadlines, tasks, hackathons, and meetings from
           your Gmail using AI — and syncs them to your calendar.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -145,14 +145,14 @@ function Landing() {
         <div className="mt-16 text-center">
           <Button asChild size="lg" className="bg-gradient-primary shadow-elegant">
             <Link to="/app">
-              Open StudentOS <ArrowRight className="ml-2 h-4 w-4" />
+              Open DeadlineOS <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         </div>
       </section>
 
       <footer className="relative z-10 border-t py-8 text-center text-xs text-muted-foreground">
-        StudentOS · Your AI-powered student operating system
+        DeadlineOS · Your AI-powered student operating system
       </footer>
     </div>
   );
