@@ -1,6 +1,6 @@
-# CampusOS – AI-Powered Student Operating System
+# DeadlineOS – AI-Powered Student Operating System
 
-CampusOS is an AI-powered productivity platform that automatically extracts assignments, deadlines, meetings, hackathons, and academic tasks from Gmail using AI workflows and organizes them into a unified dashboard.
+DeadlineOS is an AI-powered productivity platform that automatically extracts assignments, deadlines, meetings, hackathons, and academic tasks from Gmail using AI workflows and organizes them into a unified dashboard.
 
 The platform helps students avoid missed deadlines, reduce inbox overload, and manage academic work intelligently from one place.
 
@@ -102,7 +102,7 @@ Google Calendar Sync
     ↓
 Supabase Database
     ↓
-CampusOS Dashboard
+DeadlineOS Dashboard
 ```
 
 ---
@@ -142,13 +142,13 @@ Students spend hours manually checking:
 
 Important deadlines often get buried inside inboxes.
 
-CampusOS converts scattered communication into an intelligent automated workflow.
+DeadlineOS converts scattered communication into an intelligent automated workflow.
 
 ---
 
 ## 🎯 Impact
 
-CampusOS transforms:
+DeadlineOS transforms:
 
 * hours of manual deadline tracking
   into
